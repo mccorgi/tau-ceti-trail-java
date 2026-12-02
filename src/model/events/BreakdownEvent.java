@@ -14,9 +14,11 @@ public class BreakdownEvent extends Event{
     public String apply(GameSession session) {
         boolean spent = session.getCargo().spend(ResourceType.PARTS, 5);
         if (spent) {
+            session.setShipBroken(false);
             return "The ship broke down. Used 5 parts to repair it.";
         }
 
+        session.setShipBroken(true);
         session.getCargo().spend(ResourceType.FUEL, 5);
         session.getCargo().spend(ResourceType.OXYGEN, 5);
 

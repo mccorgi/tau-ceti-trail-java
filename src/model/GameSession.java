@@ -24,6 +24,9 @@ public class GameSession {
     private int travelIndex = 0;
     private final int TRAVEL_PER = 10;
 
+    private boolean shipBroken = false;
+    private final java.util.List<UI.GameListener> listeners = new java.util.ArrayList<>();
+
     public GameSession(GamePreset preset){
         this.crew = CrewPreset.create(preset);
         this.cargo = CargoPreset.create(preset);
@@ -58,6 +61,7 @@ public class GameSession {
                 }
             }
         }
+        notifyListeners();
     }
 
     //travel will spend rations, oxygen, fuel per turn
@@ -82,6 +86,7 @@ public class GameSession {
             travelIndex = 0;
             locationIndex++;
         }
+        notifyListeners();
     }
 
     //game over implmentation
@@ -107,5 +112,36 @@ public class GameSession {
 
     public int getTravelIndex() {
         return travelIndex;
+    }
+
+    //for UI
+    public String getCurrentLocationName() {
+        return stops.get(locationIndex).getDisplayName();
+    }
+
+    // Registers a panel to receive updates
+    public void addListener(UI.GameListener listener) {
+        if (listener != null && !listeners.contains(listener)) {
+            listeners.add(listener);
+        }
+    }
+
+    //Notifies all registered listeners that state has changed
+    public void notifyListeners() {
+        for (UI.GameListener listener : listeners) {
+            listener.onGameChanged(this);
+        }
+    }
+    public boolean isShipBroken() {
+        return shipBroken;
+    }
+
+    public void setShipBroken(boolean broken) {
+        this.shipBroken = broken;
+        notifyListeners();
+    }
+
+    public java.util.List<model.crew.CrewMember> getCrewMembers() {
+        return crew.getMembers();
     }
 }
