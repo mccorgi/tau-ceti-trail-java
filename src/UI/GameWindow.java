@@ -21,7 +21,7 @@ import java.awt.Dimension;
 /**
  * Main application window for Trail to Tau Ceti.
  * Owns the GameSession and coordinates all UI panels.
- * StatusPanel is registered as an observer and updates itself.
+ * StatusPanel is registered and info is pushed for update
  * Image changes are driven by updateImageForLocation
  */
 public class GameWindow extends JFrame {
@@ -148,8 +148,7 @@ public class GameWindow extends JFrame {
         }
         session.travel();
         log("You traveled.");
-        maybeEvent();
-        updateImageForLocation();
+        maybeEvent();          // asteroid/pirate set their own image and return
         checkEnd();
     }
 
@@ -236,6 +235,7 @@ public class GameWindow extends JFrame {
     // Normal images are restored by the caller.
     private void maybeEvent() {
         if (Math.random() > 0.4) {
+            updateImageForLocation();
             return;
         }
 
@@ -246,12 +246,14 @@ public class GameWindow extends JFrame {
             log(msg);
             choicePanel.setMessage(msg);
             session.notifyListeners();
+            updateImageForLocation();
         } else if (roll == 1) {
             BreakdownEvent event = new BreakdownEvent();
             String msg = event.apply(session);
             log(msg);
             choicePanel.setMessage(msg);
             session.notifyListeners();
+            updateImageForLocation();
         } else if (roll == 2) {
             AsteroidFieldEvent event = new AsteroidFieldEvent();
             String msg = event.apply(session);
@@ -259,6 +261,7 @@ public class GameWindow extends JFrame {
             choicePanel.setMessage(msg);
             imagePanel.showAsteroid();
             session.notifyListeners();
+            // no updateImageForLocation — asteroid stays
         } else {
             PirateEvent event = new PirateEvent();
             String msg = event.apply(session);
@@ -271,10 +274,10 @@ public class GameWindow extends JFrame {
             JButton fight = new JButton("Fight");
             style(pay);
             style(fight);
-
             pay.addActionListener(e -> finishPirate(event, true));
             fight.addActionListener(e -> finishPirate(event, false));
             choicePanel.setButtons(pay, fight);
+            return;   // pirate image and buttons stay
         }
         showNormalChoices();
     }

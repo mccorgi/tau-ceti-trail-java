@@ -41,7 +41,7 @@ public class StatusPanel extends JPanel implements GameListener {
         add(scroll, BorderLayout.CENTER);
     }
 
-    //GameSession pushes info if changed
+    //refresh with new info
     @Override
     public void onGameChanged(GameSession session) {
         update(session);
@@ -59,7 +59,7 @@ public class StatusPanel extends JPanel implements GameListener {
         sb.append("Step: ").append(session.getTravelIndex()).append("/10\n\n");
 
         sb.append("Ship: ");
-        sb.append(session.isShipBroken() ? "BROKEN" : "OK");
+        sb.append(session.isShipBroken() ? "BROKEN" : "GOOD");
         sb.append("\n\n");
 
         sb.append("Crew:\n");
