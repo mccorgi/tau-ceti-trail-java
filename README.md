@@ -1,14 +1,16 @@
 # tau-ceti-trail-java
 
-#Tau Ceti Trail (Phase 1)
+#Tau Ceti Trail (Phase 2)
 
 Author Sung Park (tpo25)
 
-Text-based space version of Oregon Trail. Phase 1 runs in the terminal on a IDE. Phase 2 will add GUI.
+Text-based  or interface run space version of Oregon Trail.
+
+Images and code helped created with Grok and Gemini
 
 ##How to run
 
-###From Terminal
+###From Terminal for console run
 
 Mac/Linus
 mkdir -p out
@@ -23,6 +25,19 @@ java -cp out app.Main
 
 ###From IDE
 Go to Main.java in app and run the file.
+
+###For interface run
+
+Mac/Linus
+mkdir -p out
+javac -d out $(find src -name "*.java")
+java -cp out UI.GameWindow
+
+Windows(Powershell)
+mkdir out
+dir /s /b src\*.java > sources.txt
+javac -d out @sources.txt
+java -cp out UI.GameWindow
 
 ##Features
 
@@ -57,5 +72,22 @@ model.crew - classes for crew
 model.resources - classes for resources/cargo
 
 model.events - classes for random events
+
+UI - holds everything for interface
+
+5 panels to the interface put together and ran with GameWindow
+
+Choice Panel - holds the event message and buttons to choose what to do
+
+Image Panel - loads in the images
+
+Log Panel - appends all the event message into a list
+
+Menu Panel - holds buttons for save, load, highscore, and exit
+
+Status Panel - holds the game info on crew, cargo, and ship status and uses observer pattern to update
+
+
+
 
 
